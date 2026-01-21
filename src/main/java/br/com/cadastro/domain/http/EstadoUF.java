@@ -1,4 +1,4 @@
-package br.com.cadastro.service.http;
+package br.com.cadastro.domain.http;
 
 public enum EstadoUF {
     AC, AL, AP, AM, BA, CE, DF, ES, GO,
