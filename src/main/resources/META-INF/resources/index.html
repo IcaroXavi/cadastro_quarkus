@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Consulta CEP</title>
+  </head>
+  <body>
+    <h2>Consultar CEP</h2>
+
+    <input id="cep" type="text" placeholder="Digite o CEP" />
+    <button onclick="consultar()">Consultar</button>
+
+    <pre id="resultado"></pre>
+
+    <script>
+      function consultar() {
+        let cep = document.getElementById("cep").value;
+        cep = cep.replace(/\D/g, "");
+
+        fetch(`/endereco/${cep}`)
+          .then((res) => {
+            if (!res.ok) {
+              throw new Error("Erro HTTP " + res.status);
+            }
+            return res.json(); // 👈 JSON, não text
+          })
+          .then((data) => {
+            document.getElementById("resultado").textContent =
+              `${data.logradouro}
+${data.bairro}
+${data.localidade} - ${data.estado}`;
+          })
+          .catch((err) => {
+            document.getElementById("resultado").textContent =
+              "Erro ao consultar CEP";
+          });
+      }
+    </script>
+  </body>
+</html>
